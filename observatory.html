@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b4e">
+<title>مرصد أولوغ بيك | لعبة المتحف</title>
+<style>
+:root{--navy:#102b4e;--blue:#1c5685;--cyan:#66d9e8;--gold:#f5c45e;--paper:#f6f8fc;--ink:#17243a;--muted:#68758a;--green:#16865b;--red:#bd3c4a}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0b1d36,#173e65 58%,#eaf1f8 58%);color:var(--ink);min-height:100vh}
+header{color:white;text-align:center;padding:28px 16px 34px}header .eyebrow{color:var(--cyan);font-size:.9rem;font-weight:bold;letter-spacing:.04em}h1{font-size:clamp(1.8rem,5vw,3rem);margin:10px 0}header p{margin:0;color:#dbe8f6;line-height:1.8}
+main{max-width:920px;margin:-10px auto 40px;padding:0 16px}.panel{background:white;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 45px #071a3030;margin-bottom:18px}
+.hidden{display:none!important}.intro{text-align:center}.intro h2{margin-top:0;color:var(--navy)}.intro p{line-height:1.9;color:var(--muted)}
+.name-wrap{max-width:480px;margin:24px auto 10px;text-align:right}label{display:block;font-weight:bold;margin-bottom:8px}input{width:100%;padding:15px;border:2px solid #dce4ee;border-radius:13px;font:inherit;font-size:1rem;outline:none}input:focus{border-color:var(--blue)}
+button{font:inherit;border:0;border-radius:13px;padding:13px 18px;cursor:pointer;font-weight:bold;transition:.15s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--navy);color:white}.secondary{background:#eaf1f8;color:var(--navy)}.gold{background:var(--gold);color:#38280a}.btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}.game-card{border:2px solid #e6edf5;border-radius:18px;padding:18px;text-align:center;background:#fff;cursor:pointer}.game-card:hover{border-color:var(--cyan);transform:translateY(-2px)}.game-icon{font-size:2.8rem}.game-card h3{margin:8px 0;color:var(--navy)}.game-card p{font-size:.92rem;color:var(--muted);line-height:1.7;margin:0}
+.tag{display:inline-block;background:#eaf6fa;color:#17627b;padding:6px 11px;border-radius:99px;font-size:.8rem;font-weight:bold}
+.game-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}.game-head .big{font-size:2.6rem}.game-head h2{margin:0;color:var(--navy)}.game-head p{margin:5px 0 0;color:var(--muted);line-height:1.7}
+.fact{background:#f1f6fb;border-right:5px solid var(--cyan);border-radius:14px;padding:16px;line-height:1.9;margin:16px 0}.fact strong{color:var(--navy)}
+.progress{height:9px;background:#e8edf4;border-radius:99px;overflow:hidden;margin:18px 0 8px}.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0%;transition:.3s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem}
+.question{font-size:1.18rem;font-weight:bold;line-height:1.9;margin:18px 0}.kind{color:#17627b;font-size:.83rem;font-weight:bold}
+.options{display:grid;gap:10px}.option{width:100%;text-align:right;background:#f6f8fb;border:2px solid #e2e9f1;color:var(--ink);padding:14px;line-height:1.6}.option:hover{border-color:#9fc8db}.option.selected{border-color:var(--blue);background:#eaf3fa}.option.correct{border-color:var(--green);background:#e8f7ef}.option.wrong{border-color:var(--red);background:#fff0f1}
+.feedback{margin-top:16px;border-radius:14px;padding:15px;line-height:1.8}.feedback.good{background:#e8f7ef;color:#125b3e}.feedback.bad{background:#fff0f1;color:#8d2632}
+.result{text-align:center}.score{font-size:3rem;color:var(--blue);font-weight:bold}.result h2{color:var(--navy)}.small{font-size:.88rem;color:var(--muted);line-height:1.7}.footer{text-align:center;color:#dce8f5;font-size:.8rem;padding:10px 15px 28px}
+@media(max-width:560px){header{padding-top:22px}.panel{border-radius:18px}.game-head{align-items:flex-start}.btnrow button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">مركز الشيخ عبدالله السالم الثقافي · مبنى الفضاء</div>
+  <h1>🔭 تحدّي مرصد أولوغ بيك</h1>
+  <p>اقرئي نبذة المجسم، ثم اختبري فهمك من خلال أسئلة تفاعلية</p>
+</header>
+<main>
+<section id="welcome" class="panel intro">
+  <span class="tag">تجربة تفاعلية لزوار المتحف</span>
+  <h2>أهلًا بكِ في تحدّي مرصد أولوغ بيك!</h2>
+  <p>اكتبي اسمكِ للبدء، ثم تعرّفي على المجسم وأجيبي عن الأسئلة العلمية المتنوعة.</p>
+  <div class="name-wrap">
+    <label for="visitorName">اكتبي اسمك للبدء</label>
+    <input id="visitorName" maxlength="35" autocomplete="name" placeholder="مثال: نورة">
+  </div>
+  <div id="nameError" class="small" style="color:#bd3c4a" aria-live="polite"></div>
+  <div class="btnrow"><button class="primary" onclick="chooseGame('observatory')">ابدئي اللعبة</button></div>
+</section>
+
+<section id="brief" class="panel hidden">
+  <div class="game-head"><div id="briefIcon" class="big"></div><div><h2 id="briefTitle"></h2><p id="briefSubtitle"></p></div></div>
+  <div class="fact"><strong>نبذة عن المجسم</strong><br><span id="briefText"></span></div>
+  <p class="small">تتكوّن اللعبة من أسئلة متنوعة. بعد كل إجابة ستظهر لكِ تغذية راجعة تشرح السبب العلمي.</p>
+  <div class="btnrow">
+    <button class="primary" onclick="startQuiz()">ابدئي التحدي</button>
+    <button class="secondary" onclick="backHome()">العودة لاختيار مجسم</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="meta"><span id="playerLabel"></span><span id="counter"></span></div>
+  <div class="progress"><div id="progressFill"></div></div>
+  <div class="kind" id="questionKind"></div>
+  <div class="question" id="questionText"></div>
+  <div id="options" class="options"></div>
+  <div id="feedback" aria-live="polite"></div>
+  <div class="btnrow">
+    <button id="checkBtn" class="primary" onclick="checkAnswer()">تحقّقي من الإجابة</button>
+    <button id="nextBtn" class="gold hidden" onclick="nextQuestion()">السؤال التالي</button>
+    <button class="secondary" onclick="backHome()">إنهاء والعودة</button>
+  </div>
+</section>
+
+<section id="result" class="panel result hidden">
+  <div class="game-icon">🏆</div>
+  <h2 id="resultTitle">أحسنتِ!</h2>
+  <p id="resultName"></p>
+  <div class="score" id="score"></div>
+  <p id="resultMessage"></p>
+  <div id="resultDetails" class="fact"></div>
+  <div class="btnrow">
+    <button class="primary" onclick="replay()">إعادة اللعبة</button>
+    <button class="secondary" onclick="backHome()">العودة للبداية</button>
+  </div>
+  <p class="small">شكرًا لمشاركتكِ في رحلة الفضاء العلمية 🌟</p>
+</section>
+</main>
+<div class="footer">تجربة تعليمية تفاعلية · مرصد أولوغ بيك · مبنى الفضاء</div>
+<script>
+const games = {
+ sundial:{
+  icon:"☀️",title:"مزولة جانتار مانتار",subtitle:"قياس الزمن من خلال حركة الظل",
+  brief:"مزولة شمسية شاهقة وعملاقة استُخدمت قديمًا لقياس الزمن بدقة فائقة تصل إلى مستوى الثواني، وذلك عبر تتبّع حركة الظل واستطالته مع حركة الشمس.",
+  questions:[
+   {kind:"اختيار من متعدد",q:"إذا نُقلت المزولة إلى بلد في نصف الكرة الجنوبي وخط عرض مختلف، لماذا يجب تعديل زاوية ميل الجدار المثلث؟",opts:["لتتوافق مع خط عرض الموقع الجديد وتوازي محور دوران الأرض","لزيادة حجم الظل فقط","لإيقاف حركة الشمس الظاهرية"],a:0,why:"لأن زاوية ميل الجدار يجب أن تتوافق مع خط عرض الموقع الجديد ليكون موازيًا لمحور دوران الأرض."},
+   {kind:"موقف علمي",q:"في يوم غائم بالكامل، ما التحدي الذي يواجه استخدام المزولة لمعرفة الوقت؟",opts:["لن يتكوّن ظل واضح بسبب غياب أشعة الشمس المباشرة","ستتوقف حركة المزولة","سيتجه الظل دائمًا إلى عكس اتجاهه"],a:0,why:"تعتمد المزولة على الظل الناتج عن أشعة الشمس؛ وعند غياب أشعة الشمس المباشرة لا يظهر ظل واضح يمكن الاعتماد عليه."},
+   {kind:"فهم ومقارنة",q:"كيف يكون طول الظل وقت الظهيرة مقارنة بالصباح؟",opts:["يكون أقصر ما يمكن","يكون أطول ما يمكن","يبقى بالطول نفسه طوال اليوم"],a:0,why:"وفق شرح المجسم، يكون الظل في أقصر حالاته عند منتصف النهار."},
+   {kind:"صح أم خطأ",q:"تعتمد المزولة الشمسية على تتبّع حركة الظل لمعرفة الوقت.",opts:["صح","خطأ"],a:0,why:"صحيح؛ تغيّر موقع الشمس الظاهري يغيّر اتجاه الظل وطوله خلال النهار."},
+   {kind:"توقّعي النتيجة",q:"إذا أصبحت الشمس أعلى في السماء وقت الظهيرة، ماذا يحدث عادةً لطول الظل؟",opts:["يقصر","يطول","يختفي دائمًا حتى في الجو الصحو"],a:0,why:"كلما ارتفعت الشمس في السماء أصبح الظل أقصر، ويكون أقصر ما يمكن قرب الظهيرة."}
+  ]},
+ observatory:{
+  icon:"🔭",title:"مرصد أولوغ بيك",subtitle:"رصد الشمس والنجوم وقياس مواقعها",
+  brief:"مرصد سدسي ضخم أُقيم داخل خندق محفور في الأرض. صُمّم لقياس ارتفاع الشمس ورصدها في منتصف النهار، بالإضافة إلى دراسة الأجرام السماوية ووضع خرائط دقيقة لمواقع النجوم.",
+  questions:[
+   {kind:"حلّلي السبب",q:"لماذا بُني قوس المرصد بحجم ضخم وثابت في الأرض بدلًا من استخدام أداة صغيرة محمولة باليد؟",opts:["لتقليل نسبة الخطأ البشري وزيادة دقة القياسات الزاوية","لجعل المرصد أسهل في النقل","لمنع ظهور النجوم في النهار"],a:0,why:"ثبات الأداة وحجمها يساعدان على تقليل الخطأ وزيادة دقة قياس الزوايا الصغيرة جدًا لحركة النجوم."},
+   {kind:"اختيار من متعدد",q:"إذا أراد الفلكي رصد أقصى ارتفاع للشمس باستخدام السدس الفخري، أي وقت يختار؟",opts:["وقت شروق الشمس","وقت الظهيرة (منتصف النهار)","منتصف الليل"],a:1,why:"تكون الشمس في أعلى ارتفاع لها خلال اليوم عند وقت الظهيرة."},
+   {kind:"صح أم خطأ",q:"من أهداف مرصد أولوغ بيك دراسة الأجرام السماوية ووضع خرائط لمواقع النجوم.",opts:["صح","خطأ"],a:0,why:"صحيح؛ يذكر وصف المجسم أن المرصد استُخدم لدراسة الأجرام السماوية ورسم خرائط دقيقة لمواقع النجوم."},
+   {kind:"اختاري التفسير",q:"ما الفائدة من تثبيت أداة الرصد في الأرض؟",opts:["تقليل اهتزاز الأداة والمساعدة على دقة القياس","تغيير مواقع النجوم","جعل القياسات تعتمد على التخمين"],a:0,why:"ثبات أداة الرصد يقلل الحركة غير المرغوبة، وبالتالي يساعد على الحصول على قياسات أدق."},
+   {kind:"طبّقي ما تعلمتِ",q:"تريدين مقارنة ارتفاع الشمس في أوقات مختلفة من اليوم. ما الكمية التي يركّز المرصد على قياسها؟",opts:["ارتفاع الشمس","كتلة الأرض","سرعة الرياح"],a:0,why:"وُصف المرصد بأنه صُمّم خصيصًا لقياس ارتفاع الشمس ورصدها، ومن ذلك رصدها وقت منتصف النهار."}
+  ]},
+ cubesat:{
+  icon:"🛰️",title:"الكيوبسات",subtitle:"أقمار صناعية صغيرة لأبحاث الفضاء",
+  brief:"الكيوبسات أقمار صناعية صغيرة الحجم ومنخفضة التكلفة، جعلت أبحاث الفضاء في متناول الجميع. تطلقها الجامعات والمؤسسات للقيام ببحوث حيوية مثل دراسة الإشعاع الشمسي وتوفير بيانات مهمة عن التغيرات المناخية.",
+  questions:[
+   {kind:"فهم واستنتاج",q:"كيف ساهمت أقمار الكيوبسات التي تطلقها الجامعات في فهم البيئة وحمايتها؟",opts:["بتوفير بيانات مهمة حول التغيرات المناخية والإشعاع الشمسي","بتغيير اتجاه الرياح","بامتصاص حرارة الأرض"],a:0,why:"توفر الكيوبسات بيانات حيوية عن التغيرات المناخية والإشعاع الشمسي، ما يساعد العلماء على فهم البيئة."},
+   {kind:"اختيار من متعدد",q:"ما الميزة الاقتصادية والعلمية الرئيسية للكيوبسات مقارنة بالأقمار الصناعية الضخمة؟",opts:["صغر حجمها وانخفاض تكلفة تصنيعها وإطلاقها","أنها لا تحتاج إلى أي أجهزة","أنها تعمل من دون جمع بيانات"],a:0,why:"صغر حجمها وانخفاض تكلفتها يتيحان لجامعات ومؤسسات أكثر المشاركة في أبحاث الفضاء."},
+   {kind:"صح أم خطأ",q:"يمكن استخدام بيانات الكيوبسات لمتابعة التغيرات المناخية.",opts:["صح","خطأ"],a:0,why:"صحيح؛ من استخداماتها توفير بيانات مهمة عن التغيرات المناخية."},
+   {kind:"اختاري الطريقة العلمية",q:"كيف تساعد بيانات الكيوبسات العلماء على التنبؤ بالتغيرات المناخية؟",opts:["برصد وتحليل بيانات الغلاف الجوي والتغيرات المناخية باستمرار","بتغيير حركة الرياح مباشرة","بامتصاص الحرارة الزائدة من الأرض"],a:0,why:"الإجابة الصحيحة هي رصد البيانات المتعلقة بالغلاف الجوي والتغيرات المناخية وتحليلها بشكل مستمر."},
+   {kind:"توقّعي النتيجة",q:"جامعة تريد المشاركة في أبحاث الفضاء لكن ميزانيتها محدودة. لماذا قد تختار كيوبسات؟",opts:["لأنها صغيرة ومنخفضة التكلفة نسبيًا","لأنها أكبر من الأقمار التقليدية","لأنها لا تحتاج إلى إطلاق"],a:0,why:"صغر حجم الكيوبسات وانخفاض تكلفة تصنيعها وإطلاقها يجعلها خيارًا مناسبًا لجهات أكثر."}
+  ]}
+};
+let currentKey="",player="",index=0,score=0,selected=null,answered=false,correctCount=0;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","brief","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function chooseGame(key){
+ player=$("visitorName").value.trim();
+ if(!player){$("nameError").textContent="اكتبي اسمك أولًا حتى نبدأ اللعبة."; $("visitorName").focus();return;}
+ $("nameError").textContent="";currentKey=key;const g=games[key];
+ $("briefIcon").textContent=g.icon;$("briefTitle").textContent=g.title;$("briefSubtitle").textContent=g.subtitle;$("briefText").textContent=g.brief;show("brief");
+}
+function backHome(){show("welcome");}
+function startQuiz(){index=0;score=0;correctCount=0;renderQuestion();show("quiz");}
+function renderQuestion(){
+ const g=games[currentKey],q=g.questions[index];selected=null;answered=false;
+ $("playerLabel").textContent="اللاعبة: "+player;$("counter").textContent=`السؤال ${index+1} من ${g.questions.length}`;
+ $("progressFill").style.width=(index/g.questions.length*100)+"%";
+ $("questionKind").textContent=q.kind;$("questionText").textContent=q.q;$("feedback").innerHTML="";
+ $("options").innerHTML="";
+ q.opts.forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.textContent=opt;b.onclick=()=>selectOption(i);$("options").appendChild(b);});
+ $("checkBtn").classList.remove("hidden");$("checkBtn").disabled=true;$("nextBtn").classList.add("hidden");
+}
+function selectOption(i){if(answered)return;selected=i;[...$("options").children].forEach((b,n)=>b.classList.toggle("selected",n===i));$("checkBtn").disabled=false;}
+function checkAnswer(){
+ if(selected===null||answered)return;answered=true;const q=games[currentKey].questions[index],buttons=[...$("options").children],ok=selected===q.a;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===selected)b.classList.add("wrong");});
+ if(ok){score++;correctCount++;}
+ $("feedback").className="feedback "+(ok?"good":"bad");
+ $("feedback").textContent=(ok?"إجابة صحيحة، أحسنتِ! 🌟 ":"مو مشكلة، نتعلّم من المحاولة. 💡 ")+q.why;
+ $("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===games[currentKey].questions.length-1?"عرض النتيجة":"السؤال التالي";
+ $("progressFill").style.width=((index+1)/games[currentKey].questions.length*100)+"%";
+}
+function nextQuestion(){index++;if(index<games[currentKey].questions.length)renderQuestion();else finish();}
+function finish(){
+ const total=games[currentKey].questions.length,pct=Math.round(score/total*100);
+ $("resultTitle").textContent=pct>=80?"رائعة يا "+player+"!":"أحسنتِ يا "+player+"!";
+ $("resultName").textContent="أنهيتِ تحدي "+games[currentKey].title;
+ $("score").textContent=`${score} / ${total}`;
+ $("resultMessage").textContent=pct===100?"إجابات ممتازة! لديكِ فهم رائع للمجسم.":pct>=60?"أداء جميل! تابعي استكشاف العلوم.":"شكرًا لمحاولتكِ! أعيدي قراءة النبذة وجربي مرة أخرى.";
+ $("resultDetails").textContent=`أجبتِ إجابة صحيحة عن ${correctCount} من أصل ${total} أسئلة.`;
+ show("result");
+}
+function replay(){startQuiz();}
+</script>
+</body>
+</html>
