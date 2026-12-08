@@ -29,13 +29,13 @@ button{font:inherit;border:0;border-radius:13px;padding:13px 18px;cursor:pointer
 <header>
   <div class="eyebrow">مركز الشيخ عبدالله السالم الثقافي · مبنى الفضاء</div>
   <h1>🛰️ تحدّي الكيوبسات</h1>
-  <p>اقرئي نبذة المجسم، ثم اختبري فهمك من خلال أسئلة تفاعلية</p>
+  <p>اقرئي نبذة المجسم، ثم أجيبي عن تحدٍ تفاعلي واحد</p>
 </header>
 <main>
 <section id="welcome" class="panel intro">
   <span class="tag">تجربة تفاعلية لزوار المتحف</span>
   <h2>أهلًا بكِ في تحدّي الكيوبسات!</h2>
-  <p>اكتبي اسمكِ للبدء، ثم تعرّفي على المجسم وأجيبي عن الأسئلة العلمية المتنوعة.</p>
+  <p>اكتبي اسمكِ للبدء، ثم اقرئي نبذة المجسم وشاركي في سؤال واحد.</p>
   <div class="name-wrap">
     <label for="visitorName">اكتبي اسمك للبدء</label>
     <input id="visitorName" maxlength="35" autocomplete="name" placeholder="مثال: نورة">
@@ -47,10 +47,10 @@ button{font:inherit;border:0;border-radius:13px;padding:13px 18px;cursor:pointer
 <section id="brief" class="panel hidden">
   <div class="game-head"><div id="briefIcon" class="big"></div><div><h2 id="briefTitle"></h2><p id="briefSubtitle"></p></div></div>
   <div class="fact"><strong>نبذة عن المجسم</strong><br><span id="briefText"></span></div>
-  <p class="small">تتكوّن اللعبة من أسئلة متنوعة. بعد كل إجابة ستظهر لكِ تغذية راجعة تشرح السبب العلمي.</p>
+  <p class="small">لديكِ سؤال واحد فقط. بعد الإجابة ستظهر لكِ التغذية الراجعة والنتيجة.</p>
   <div class="btnrow">
     <button class="primary" onclick="startQuiz()">ابدئي التحدي</button>
-    <button class="secondary" onclick="backHome()">العودة لاختيار مجسم</button>
+    <button class="secondary" onclick="backHome()">العودة للبداية</button>
   </div>
 </section>
 
@@ -84,38 +84,7 @@ button{font:inherit;border:0;border-radius:13px;padding:13px 18px;cursor:pointer
 </main>
 <div class="footer">تجربة تعليمية تفاعلية · الكيوبسات · مبنى الفضاء</div>
 <script>
-const games = {
- sundial:{
-  icon:"☀️",title:"مزولة جانتار مانتار",subtitle:"قياس الزمن من خلال حركة الظل",
-  brief:"مزولة شمسية شاهقة وعملاقة استُخدمت قديمًا لقياس الزمن بدقة فائقة تصل إلى مستوى الثواني، وذلك عبر تتبّع حركة الظل واستطالته مع حركة الشمس.",
-  questions:[
-   {kind:"اختيار من متعدد",q:"إذا نُقلت المزولة إلى بلد في نصف الكرة الجنوبي وخط عرض مختلف، لماذا يجب تعديل زاوية ميل الجدار المثلث؟",opts:["لتتوافق مع خط عرض الموقع الجديد وتوازي محور دوران الأرض","لزيادة حجم الظل فقط","لإيقاف حركة الشمس الظاهرية"],a:0,why:"لأن زاوية ميل الجدار يجب أن تتوافق مع خط عرض الموقع الجديد ليكون موازيًا لمحور دوران الأرض."},
-   {kind:"موقف علمي",q:"في يوم غائم بالكامل، ما التحدي الذي يواجه استخدام المزولة لمعرفة الوقت؟",opts:["لن يتكوّن ظل واضح بسبب غياب أشعة الشمس المباشرة","ستتوقف حركة المزولة","سيتجه الظل دائمًا إلى عكس اتجاهه"],a:0,why:"تعتمد المزولة على الظل الناتج عن أشعة الشمس؛ وعند غياب أشعة الشمس المباشرة لا يظهر ظل واضح يمكن الاعتماد عليه."},
-   {kind:"فهم ومقارنة",q:"كيف يكون طول الظل وقت الظهيرة مقارنة بالصباح؟",opts:["يكون أقصر ما يمكن","يكون أطول ما يمكن","يبقى بالطول نفسه طوال اليوم"],a:0,why:"وفق شرح المجسم، يكون الظل في أقصر حالاته عند منتصف النهار."},
-   {kind:"صح أم خطأ",q:"تعتمد المزولة الشمسية على تتبّع حركة الظل لمعرفة الوقت.",opts:["صح","خطأ"],a:0,why:"صحيح؛ تغيّر موقع الشمس الظاهري يغيّر اتجاه الظل وطوله خلال النهار."},
-   {kind:"توقّعي النتيجة",q:"إذا أصبحت الشمس أعلى في السماء وقت الظهيرة، ماذا يحدث عادةً لطول الظل؟",opts:["يقصر","يطول","يختفي دائمًا حتى في الجو الصحو"],a:0,why:"كلما ارتفعت الشمس في السماء أصبح الظل أقصر، ويكون أقصر ما يمكن قرب الظهيرة."}
-  ]},
- observatory:{
-  icon:"🔭",title:"مرصد أولوغ بيك",subtitle:"رصد الشمس والنجوم وقياس مواقعها",
-  brief:"مرصد سدسي ضخم أُقيم داخل خندق محفور في الأرض. صُمّم لقياس ارتفاع الشمس ورصدها في منتصف النهار، بالإضافة إلى دراسة الأجرام السماوية ووضع خرائط دقيقة لمواقع النجوم.",
-  questions:[
-   {kind:"حلّلي السبب",q:"لماذا بُني قوس المرصد بحجم ضخم وثابت في الأرض بدلًا من استخدام أداة صغيرة محمولة باليد؟",opts:["لتقليل نسبة الخطأ البشري وزيادة دقة القياسات الزاوية","لجعل المرصد أسهل في النقل","لمنع ظهور النجوم في النهار"],a:0,why:"ثبات الأداة وحجمها يساعدان على تقليل الخطأ وزيادة دقة قياس الزوايا الصغيرة جدًا لحركة النجوم."},
-   {kind:"اختيار من متعدد",q:"إذا أراد الفلكي رصد أقصى ارتفاع للشمس باستخدام السدس الفخري، أي وقت يختار؟",opts:["وقت شروق الشمس","وقت الظهيرة (منتصف النهار)","منتصف الليل"],a:1,why:"تكون الشمس في أعلى ارتفاع لها خلال اليوم عند وقت الظهيرة."},
-   {kind:"صح أم خطأ",q:"من أهداف مرصد أولوغ بيك دراسة الأجرام السماوية ووضع خرائط لمواقع النجوم.",opts:["صح","خطأ"],a:0,why:"صحيح؛ يذكر وصف المجسم أن المرصد استُخدم لدراسة الأجرام السماوية ورسم خرائط دقيقة لمواقع النجوم."},
-   {kind:"اختاري التفسير",q:"ما الفائدة من تثبيت أداة الرصد في الأرض؟",opts:["تقليل اهتزاز الأداة والمساعدة على دقة القياس","تغيير مواقع النجوم","جعل القياسات تعتمد على التخمين"],a:0,why:"ثبات أداة الرصد يقلل الحركة غير المرغوبة، وبالتالي يساعد على الحصول على قياسات أدق."},
-   {kind:"طبّقي ما تعلمتِ",q:"تريدين مقارنة ارتفاع الشمس في أوقات مختلفة من اليوم. ما الكمية التي يركّز المرصد على قياسها؟",opts:["ارتفاع الشمس","كتلة الأرض","سرعة الرياح"],a:0,why:"وُصف المرصد بأنه صُمّم خصيصًا لقياس ارتفاع الشمس ورصدها، ومن ذلك رصدها وقت منتصف النهار."}
-  ]},
- cubesat:{
-  icon:"🛰️",title:"الكيوبسات",subtitle:"أقمار صناعية صغيرة لأبحاث الفضاء",
-  brief:"الكيوبسات أقمار صناعية صغيرة الحجم ومنخفضة التكلفة، جعلت أبحاث الفضاء في متناول الجميع. تطلقها الجامعات والمؤسسات للقيام ببحوث حيوية مثل دراسة الإشعاع الشمسي وتوفير بيانات مهمة عن التغيرات المناخية.",
-  questions:[
-   {kind:"فهم واستنتاج",q:"كيف ساهمت أقمار الكيوبسات التي تطلقها الجامعات في فهم البيئة وحمايتها؟",opts:["بتوفير بيانات مهمة حول التغيرات المناخية والإشعاع الشمسي","بتغيير اتجاه الرياح","بامتصاص حرارة الأرض"],a:0,why:"توفر الكيوبسات بيانات حيوية عن التغيرات المناخية والإشعاع الشمسي، ما يساعد العلماء على فهم البيئة."},
-   {kind:"اختيار من متعدد",q:"ما الميزة الاقتصادية والعلمية الرئيسية للكيوبسات مقارنة بالأقمار الصناعية الضخمة؟",opts:["صغر حجمها وانخفاض تكلفة تصنيعها وإطلاقها","أنها لا تحتاج إلى أي أجهزة","أنها تعمل من دون جمع بيانات"],a:0,why:"صغر حجمها وانخفاض تكلفتها يتيحان لجامعات ومؤسسات أكثر المشاركة في أبحاث الفضاء."},
-   {kind:"صح أم خطأ",q:"يمكن استخدام بيانات الكيوبسات لمتابعة التغيرات المناخية.",opts:["صح","خطأ"],a:0,why:"صحيح؛ من استخداماتها توفير بيانات مهمة عن التغيرات المناخية."},
-   {kind:"اختاري الطريقة العلمية",q:"كيف تساعد بيانات الكيوبسات العلماء على التنبؤ بالتغيرات المناخية؟",opts:["برصد وتحليل بيانات الغلاف الجوي والتغيرات المناخية باستمرار","بتغيير حركة الرياح مباشرة","بامتصاص الحرارة الزائدة من الأرض"],a:0,why:"الإجابة الصحيحة هي رصد البيانات المتعلقة بالغلاف الجوي والتغيرات المناخية وتحليلها بشكل مستمر."},
-   {kind:"توقّعي النتيجة",q:"جامعة تريد المشاركة في أبحاث الفضاء لكن ميزانيتها محدودة. لماذا قد تختار كيوبسات؟",opts:["لأنها صغيرة ومنخفضة التكلفة نسبيًا","لأنها أكبر من الأقمار التقليدية","لأنها لا تحتاج إلى إطلاق"],a:0,why:"صغر حجم الكيوبسات وانخفاض تكلفة تصنيعها وإطلاقها يجعلها خيارًا مناسبًا لجهات أكثر."}
-  ]}
-};
+const games = { cubesat:{icon:"🛰️",title:"الكيوبسات",subtitle:"أقمار صناعية صغيرة لأبحاث الفضاء",brief:"الكيوبسات أقمار صناعية صغيرة الحجم ومنخفضة التكلفة، جعلت أبحاث الفضاء في متناول الجميع. تطلقها الجامعات والمؤسسات للقيام ببحوث حيوية مثل دراسة الإشعاع الشمسي وتوفير بيانات مهمة عن التغيرات المناخية.",questions:[{kind:"اختيار من متعدد",q:"كيف تساهم البيانات التي توفرها أقمار الكيوبسات في مساعدة العلماء على التنبؤ بالتغيرات المناخية على الأرض؟",opts:["من خلال رصد وتحليل البيانات المتعلقة بالغلاف الجوي والتغيرات المناخية بشكل مستمر", "من خلال تغيير اتجاه حركة الرياح لتعديل المناخ", "من خلال امتصاص الحرارة الزائدة من كوكب الأرض"],a:0,why:"تساعد بيانات الكيوبسات العلماء على متابعة الغلاف الجوي والتغيرات المناخية وتحليلها بشكل مستمر."}]} };
 let currentKey="",player="",index=0,score=0,selected=null,answered=false,correctCount=0;
 const $=id=>document.getElementById(id);
 function show(id){["welcome","brief","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
@@ -128,32 +97,94 @@ function chooseGame(key){
 function backHome(){show("welcome");}
 function startQuiz(){index=0;score=0;correctCount=0;renderQuestion();show("quiz");}
 function renderQuestion(){
- const g=games[currentKey],q=g.questions[index];selected=null;answered=false;
- $("playerLabel").textContent="اللاعبة: "+player;$("counter").textContent=`السؤال ${index+1} من ${g.questions.length}`;
- $("progressFill").style.width=(index/g.questions.length*100)+"%";
- $("questionKind").textContent=q.kind;$("questionText").textContent=q.q;$("feedback").innerHTML="";
+ const g=games[currentKey],q=g.questions[0];selected=q.type==="order"?[]:null;answered=false;
+ $("playerLabel").textContent="اللاعبة: "+player;
+ $("counter").textContent="سؤال واحد";
+ $("progressFill").style.width="0%";
+ $("questionKind").textContent=q.kind;
+ $("questionText").textContent=q.q;
+ $("feedback").innerHTML="";
  $("options").innerHTML="";
- q.opts.forEach((opt,i)=>{const b=document.createElement("button");b.className="option";b.textContent=opt;b.onclick=()=>selectOption(i);$("options").appendChild(b);});
- $("checkBtn").classList.remove("hidden");$("checkBtn").disabled=true;$("nextBtn").classList.add("hidden");
+ if(q.type==="order"){
+   const hint=document.createElement("p");
+   hint.className="small";
+   hint.textContent="اضغطي على العبارات بالترتيب الصحيح، واحدة تلو الأخرى.";
+   $("options").appendChild(hint);
+   const status=document.createElement("div");
+   status.id="orderStatus";status.className="fact";status.textContent="ترتيبك: لم تختاري أي عبارة بعد.";
+   $("options").appendChild(status);
+   q.opts.forEach((opt,i)=>{
+     const b=document.createElement("button");
+     b.className="option";b.textContent=opt;
+     b.onclick=()=>selectOption(i);
+     $("options").appendChild(b);
+   });
+ } else {
+   q.opts.forEach((opt,i)=>{
+     const b=document.createElement("button");
+     b.className="option";b.textContent=opt;
+     b.onclick=()=>selectOption(i);
+     $("options").appendChild(b);
+   });
+ }
+ $("checkBtn").classList.remove("hidden");$("checkBtn").disabled=true;
+ $("nextBtn").classList.add("hidden");
+ $("nextBtn").textContent="عرض النتيجة";
 }
-function selectOption(i){if(answered)return;selected=i;[...$("options").children].forEach((b,n)=>b.classList.toggle("selected",n===i));$("checkBtn").disabled=false;}
+function selectOption(i){
+ if(answered)return;
+ const q=games[currentKey].questions[0];
+ const buttons=[...$("options").querySelectorAll("button.option")];
+ if(q.type==="order"){
+   if(selected.includes(i))return;
+   selected.push(i);
+   buttons[i].classList.add("selected");
+   buttons[i].disabled=true;
+   const status=$("orderStatus");
+   status.textContent="ترتيبك: "+selected.map(n=>q.opts[n]).join(" ← ");
+   $("checkBtn").disabled=selected.length!==q.opts.length;
+ } else {
+   selected=i;
+   buttons.forEach((b,n)=>b.classList.toggle("selected",n===i));
+   $("checkBtn").disabled=false;
+ }
+}
 function checkAnswer(){
- if(selected===null||answered)return;answered=true;const q=games[currentKey].questions[index],buttons=[...$("options").children],ok=selected===q.a;
- buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===selected)b.classList.add("wrong");});
- if(ok){score++;correctCount++;}
+ const q=games[currentKey].questions[0];
+ if(answered||selected===null)return;
+ if(q.type==="order" && selected.length!==q.opts.length)return;
+ answered=true;
+ const buttons=[...$("options").querySelectorAll("button.option")];
+ let ok;
+ if(q.type==="order"){
+   ok=JSON.stringify(selected)===JSON.stringify(q.order);
+   buttons.forEach(b=>b.disabled=true);
+ } else {
+   ok=selected===q.a;
+   buttons.forEach((b,i)=>{
+     b.disabled=true;
+     if(i===q.a)b.classList.add("correct");
+     else if(i===selected)b.classList.add("wrong");
+   });
+ }
+ if(ok)score++;
  $("feedback").className="feedback "+(ok?"good":"bad");
- $("feedback").textContent=(ok?"إجابة صحيحة، أحسنتِ! 🌟 ":"مو مشكلة، نتعلّم من المحاولة. 💡 ")+q.why;
- $("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===games[currentKey].questions.length-1?"عرض النتيجة":"السؤال التالي";
- $("progressFill").style.width=((index+1)/games[currentKey].questions.length*100)+"%";
+ const correctText=q.type==="order"
+   ? "الترتيب الصحيح: "+q.order.map(n=>q.opts[n]).join(" ← ")+". "
+   : "";
+ $("feedback").textContent=(ok?"إجابة صحيحة، أحسنتِ! 🌟 ":"مو مشكلة، نتعلّم من المحاولة. 💡 ")+correctText+q.why;
+ $("checkBtn").classList.add("hidden");
+ $("nextBtn").classList.remove("hidden");
+ $("progressFill").style.width="100%";
 }
-function nextQuestion(){index++;if(index<games[currentKey].questions.length)renderQuestion();else finish();}
+function nextQuestion(){finish();}
 function finish(){
- const total=games[currentKey].questions.length,pct=Math.round(score/total*100);
- $("resultTitle").textContent=pct>=80?"رائعة يا "+player+"!":"أحسنتِ يا "+player+"!";
- $("resultName").textContent="أنهيتِ تحدي "+games[currentKey].title;
- $("score").textContent=`${score} / ${total}`;
- $("resultMessage").textContent=pct===100?"إجابات ممتازة! لديكِ فهم رائع للمجسم.":pct>=60?"أداء جميل! تابعي استكشاف العلوم.":"شكرًا لمحاولتكِ! أعيدي قراءة النبذة وجربي مرة أخرى.";
- $("resultDetails").textContent=`أجبتِ إجابة صحيحة عن ${correctCount} من أصل ${total} أسئلة.`;
+ const pct=score===1?100:0;
+ $("resultTitle").textContent=score===1?"رائعة يا "+player+"!":"أحسنتِ يا "+player+"!";
+ $("resultName").textContent="أنهيتِ تحدّي "+games[currentKey].title;
+ $("score").textContent=score+" / 1";
+ $("resultMessage").textContent=score===1?"إجابة صحيحة! لديكِ فهم رائع للمجسم.":"شكرًا لمحاولتكِ! اقرئي النبذة مرة أخرى وتعرّفي على الإجابة الصحيحة.";
+ $("resultDetails").textContent=score===1?"أجبتِ عن السؤال الوحيد إجابة صحيحة.":"كانت هذه تجربة تعليمية من سؤال واحد.";
  show("result");
 }
 function replay(){startQuiz();}
